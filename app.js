@@ -1,0 +1,15 @@
+const express = require("express");
+const bodyParser = require("body-parser");
+
+const authRoutes = require("./routes/authRoutes");
+
+const app = express();
+
+app.use(bodyParser.json());
+
+// routes use பண்ணுறோம்
+app.use("/api", authRoutes);
+
+app.listen(3000, () => {
+    console.log("Server running on port 3000");
+});
